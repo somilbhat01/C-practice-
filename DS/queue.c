@@ -1,60 +1,76 @@
-#include <stdio.h>
+#include<stdio.h>
 #define MAX 5
 
 int q[MAX];
+int count = 0;
 int front = 0;
 int rear = -1;
-int count = 0;
 
-int isEmpty() { return count == 0; }
-int isFull()  { return count == MAX; }
+int isEmpty(){return count == 0; }
+int isFull(){return count == MAX; }
 
-void enqueue(int x) {
-    if (isFull()) {
-        printf("Queue is full\n");
-        return;
-    }
-    rear = (rear + 1) % MAX;
-    q[rear] = x;
-    count++;
+
+void enqueue(int x){
+if(isFull()){
+printf("queue is full\n");
+return;
 }
 
-int dequeue() {
-    if (isEmpty()) {
-        printf("Queue is empty\n");
-        return -1;
-    }
-    int x = q[front];
-    front = (front + 1) % MAX;
-    count--;
-    return x;
+rear = (rear + 1) % MAX;
+q[rear] = x;
+count++;
 }
 
-int peek() {
-    if (isEmpty()) {
-        printf("Queue is empty\n");
-        return -1;
-    }
-    return q[front];
+int dequeue(){
+if(isEmpty()){
+printf("queue is empty\n");
+return -1;
 }
 
-int main() {
-    enqueue(10);
-    enqueue(20);
-    enqueue(30);
-
-    printf("dequeue: %d\n", dequeue());   // 10
-    printf("dequeue: %d\n", dequeue());   // 20
-    printf("peek: %d\n", peek());         // 30
-
-    enqueue(40);
-    enqueue(50);
-    enqueue(60);   // now this WORKS — reuses freed slots
-
-    while (!isEmpty()) {
-        printf("%d ", dequeue());
-    }
-    printf("\n");
-
-    return 0;
+int x = q[front];
+front =  (front+1)%MAX;
+count--;
+return x;
 }
+
+
+int peek(){
+if(isEmpty()){
+printf("queue is empty\n");
+return -1;
+}
+return q[front];
+}
+
+
+int main(){
+enqueue(10);
+enqueue(20);
+enqueue(30);
+
+printf("dequeue: %d\n",dequeue());
+printf("dequeue: %d\n",dequeue());
+printf("peek : %d\n",peek());
+
+
+enqueue(40);
+enqueue(50);
+enqueue(60);
+
+while(!isEmpty()){
+
+printf("%d",dequeue());
+
+
+}
+printf("\n");
+
+return 0;
+
+
+
+}
+
+
+
+
